@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "catalog": "externpro/cppzmq",
+  "pins_sha256": "61c6ed1c1ff9af63f23fc0c2539387f9beee2adf0c90b0fd9e1d1bbe99793040",
+  "aliases": {"BZip2": "bzip2", "Boost": "boost", "CURL": "curl", "Ceres": "ceres-solver", "EXPAT": "libexpat", "Eigen3": "eigen", "GEOS": "geos", "GLEW": "glew", "GTest": "googletest", "HDF5": "hdf5", "Jasper": "jasper", "LibSSH2": "libssh2", "Libssh2": "libssh2", "Lua": "lua", "OpenSSL": "openssl", "Patch": "patch", "Protobuf": "protobuf", "ZLIB": "zlib", "wx": "wxWidgets", "wxwidgets": "wxWidgets"},
+  "nodes": {
+    "cppzmq": {"repo": "github.com/externpro/cppzmq", "tag": "xpv4.11.0.1", "manifest_sha256": "17ac5e95826182c29e3a09026cc4ba096d9b43e0abb9c51e825ac2933a9a49e5", "origin": "catalog", "desc": "header-only C++ binding for libzmq", "license": "[MPL-2.0](http://wiki.zeromq.org/area:licensing 'Mozilla Public License 2.0')", "web": "https://zeromq.org/", "upstream": "github.com/zeromq/cppzmq", "xpdiff": "patch", "base": "v4.11.0"},
+    "libzmq": {"repo": "github.com/externpro/libzmq", "tag": "xpv4.3.5.2", "manifest_sha256": "367305f0f130a199ba8055b82da0243f4fd49df9181772c74da275323ea82376", "origin": "catalog", "desc": "high-performance asynchronous messaging library", "license": "[MPL-2.0](http://wiki.zeromq.org/area:licensing 'Mozilla Public License 2.0')", "web": "https://zeromq.org/", "upstream": "github.com/zeromq/libzmq", "xpdiff": "patch", "base": "v4.3.5"},
+    "libsodium": {"repo": "github.com/externpro/libsodium", "tag": "xpv1.0.22.2", "manifest_sha256": "7fbd4de083afda2173d5624dd166a53e578d1a592ff2ad8036b2c9bb9249316b", "origin": "catalog", "desc": "library for encryption, decryption, signatures, password hashing and more", "license": "[ISC](https://doc.libsodium.org/#license 'Internet Systems Consortium License, functionally equivalent to simplified BSD and MIT licenses')", "web": "https://doc.libsodium.org/", "upstream": "github.com/jedisct1/libsodium", "xpdiff": "auto", "base": "1.0.22"},
+    "Threads": {"repo": "github.com/externpro/Threads", "tag": "xpv1.0.4", "manifest_sha256": "0b2958ff43e4e370713bdf46c76cba4c5a295b47629945a776e0b5aabb837043", "origin": "catalog", "desc": "Finds and determines the thread library of the system for multithreading support", "license": "[LGPL-2.1-or-later](https://spdx.org/licenses/LGPL-2.1-or-later.html 'GNU Lesser General Public License v2.1 or later')", "web": "https://cmake.org/cmake/help/latest/module/FindThreads.html", "xpdiff": "bin", "base": "v0"}
+  },
+  "edges": [
+    {"dependent": "cppzmq", "dependency": "libzmq", "kind": "dep", "expected": {"repo": "github.com/externpro/libzmq", "tag": "xpv4.3.5.2", "manifest_sha256": "367305f0f130a199ba8055b82da0243f4fd49df9181772c74da275323ea82376"}, "mismatch": false},
+    {"dependent": "libzmq", "dependency": "libsodium", "kind": "dep", "expected": {"repo": "github.com/externpro/libsodium", "tag": "xpv1.0.22.2", "manifest_sha256": "7fbd4de083afda2173d5624dd166a53e578d1a592ff2ad8036b2c9bb9249316b"}, "mismatch": false},
+    {"dependent": "libsodium", "dependency": "Threads", "kind": "dep", "expected": {"repo": "github.com/externpro/Threads", "tag": "xpv1.0.4", "manifest_sha256": "0b2958ff43e4e370713bdf46c76cba4c5a295b47629945a776e0b5aabb837043"}, "mismatch": false}
+  ]
+}
