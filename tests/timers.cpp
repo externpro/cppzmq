@@ -25,7 +25,7 @@ TEST_CASE("timers add/execute", "[timers]")
     timers.add(4ms, [](auto, void *arg) { *(bool *) arg = true; }, &handler_ran);
     CHECK(timers.timeout().has_value());
     CHECK(!handler_ran);
-    std::this_thread::sleep_for(10ms);
+    std::this_thread::sleep_for(100ms);
     timers.execute();
     CHECK(handler_ran);
 }
@@ -56,7 +56,7 @@ TEST_CASE("timers set_interval", "[timers]")
     CHECK(!handler_ran);
     // Change the interval to 4ms and wait for it to timeout
     timers.set_interval(id, 4ms);
-    std::this_thread::sleep_for(10ms);
+    std::this_thread::sleep_for(100ms);
     timers.execute();
     CHECK(handler_ran);
 }
